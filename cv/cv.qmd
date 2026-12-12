@@ -1,0 +1,74 @@
+---
+lang: fr-CA
+pagetitle: "CV | Maheriniaina Valisoa Randriamiharimanana"
+format:
+  html:
+    theme: none
+    minimal: true
+    embed-resources: true
+---
+
+<style>
+@page {size:letter;margin:15mm 17mm}
+body{color:#16333b;font:11pt/1.28 "Times New Roman",serif;margin:auto;max-width:720px}
+header{border-top:5px solid #15353c;padding-top:12px}
+h1{font-size:22pt;line-height:1.06;margin:6px 0}
+h2{font-size:14pt;border-bottom:1px solid #b39663;margin:15px 0 7px;padding-bottom:3px}
+p{margin:6px 0} strong{color:#164d49}
+em{color:#78582b;float:right;font-style:normal}
+a{color:inherit}small{letter-spacing:2px;color:#815d28}
+</style>
+
+<header>
+<small>V &nbsp; / &nbsp; COMMERCE INTERNATIONAL ET INVESTISSEMENT</small>
+<h1>Maheriniaina Valisoa<br>Randriamiharimanana</h1>
+<a href="https://valisoa22.github.io/">valisoa22.github.io</a> &nbsp; · &nbsp; <a href="https://valisoa22.github.io/#contact">Me joindre</a>
+</header>
+
+## Formation
+
+*Depuis septembre 2025* **Maîtrise professionnelle en études internationales**  
+Université Laval, Québec. Commerce international et investissement.
+
+*2023 à 2025* **Master en création et développement d’affaires**  
+ISCAM, Ankadifotsy, Madagascar.
+
+*2020 à 2023* **Licence en sciences de gestion**  
+Management et développement d’entreprise, ISCAM, Ankadifotsy, Madagascar.
+
+*2017 à 2020* **Baccalauréat malgache, série D**, mention assez bien. ESCA, Antanimena.
+
+## Expériences professionnelles et projet d’études
+
+*Septembre 2023 à juillet 2025* **Jovena** · Antananarivo  
+Formation et pratique des activités opérationnelles d’une station-service.
+
+*Février à avril 2023* **Bank of Africa** · Andravoahangy  
+Stage au département de la clientèle en agence.
+
+*Mars 2022* **HDS Mobilier** · Antananarivo  
+Projet d’études et d’enquêtes sur les stratégies des entreprises importatrices et exportatrices face à la crise sanitaire.
+
+*Juillet 2021* **MVOLA SA** · Andraharo  
+Stage en communication consacré à la veille concurrentielle.
+
+## Certifications et formations complémentaires
+
+*Mars 2025* **IELTS Academic**, niveau B2. English Teaching Program, Antsahavola.
+
+*Janvier 2025* **TEF Canada**, niveaux B2 à C1. Alliance Française d’Antananarivo.
+
+*Septembre 2024 à janvier 2025* **HSK**, niveau 1. Institut Confucius, Université d’Antananarivo.
+
+*Octobre 2024* **John Maxwell Team**, formation suivie à l’ISCAM.
+
+*Décembre 2023* **DELF B2**. Alliance Française d’Antananarivo.
+
+*2018 à 2023* **Advanced 1 & 2 et Business Class**. English Teaching Program, Antsahavola.
+
+## Langues et outils
+
+**Langues** &nbsp; Malgache (langue maternelle), français et anglais courants.  
+**Analyse de données** &nbsp; R et XLSTAT. &nbsp; **Bureautique** &nbsp; Word, Excel, Access et MS Project.
+
+**Intérêts** &nbsp; Soccer, tennis de table, natation, volleyball, lecture, musique et cuisine.
