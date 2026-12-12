@@ -55,6 +55,20 @@ filter(fin, marche > 50000, part < 0.1) |> select(produit, marche, part)
 
 La première sélection retient le cacao et le poivre, la seconde uniquement le cacao. La faiblesse du flux ne prouve ni un manque d’offre ni une possibilité de profit. Il faudrait connaître les coûts, les contrats et les exigences des acheteurs.
 
+## Décomposer la hausse du girofle
+
+Le fichier `data/girofle.csv` reprend le poids total et celui des trois premières origines en valeur de 2023 pour les deux années. Les lignes World et Madagascar servent aussi de contrôle croisé avec `imports.csv`. Le script déduit les autres origines par soustraction. La somme des contributions avant arrondi doit être de 100 %.
+
+```r
+print(contributions)
+print(h1)
+print(h2)
+print(h2_strict)
+print(h3)
+```
+
+Pour Madagascar, la hausse de 2 695 kg se divise par 144 937 kg pour mesurer sa contribution à la croissance nette. La part en volume utilise les niveaux de 2024, soit 73 079 kg divisés par 511 204 kg. Le premier calcul donne 1,86 % et le second 14,30 %. Les deux répondent à des questions différentes.
+
 ## Formats
 
 Les graphiques se trouvent dans `images`. La capture `projet.png` sert d’aperçu sur le site. Les références bibliographiques sont dans `references.bib`. La déclaration d’assistance par IA se trouve à la fin de la discussion. Pour le CV, rendre `cv/cv.qmd` en HTML puis imprimer au format lettre en PDF sans en-têtes du navigateur et exporter la première page en PNG.

@@ -45,7 +45,7 @@ bilan <- filter(resultats, annee == 2024) |> arrange(desc(part))
 fr <- function(x, n) formatC(x, digits=n, format="f", decimal.mark=",", big.mark=" ")
 ```
 
-> **Le girofle mérite le premier entretien avec un importateur.** En 2024, le Canada en a acheté près de 40 % de plus en poids qu’en 2023. Les livraisons attribuées à Madagascar ont augmenté d’environ 4 %. Qui a répondu au reste de la demande et à quelles conditions ? C’est la question que je poserais avant d’investir dans ma plateforme d’import-export.
+> **Pourquoi commencer par le girofle ?** En 2024, le Canada en a importé 144 937 kg de plus qu’en 2023. L’Indonésie représente 60,1 % de cette hausse nette et Madagascar 1,9 %. Avant d’investir dans une plateforme d’import-export, je chercherais à savoir ce qui a orienté les commandes vers l’Indonésie.
 
 [Retour au site](../index.html#projets) · [Données et code sur GitHub](https://github.com/Valisoa22/Valisoa22.github.io/tree/main/projet_session)
 
@@ -55,13 +55,19 @@ Un pays bien classé parmi les exportateurs mondiaux d’un produit occupe-t-il 
 
 L’étude porte sur les importations canadiennes de quatre produits agricoles de 2018 à 2024 et sur les lentilles importées par Madagascar en 2024. Les tableaux nationaux ne permettent pas d’isoler les acheteurs québécois. Je traite donc le Québec comme un terrain d’enquête ultérieure.
 
+**Cadrage.** Les tableaux de WITS permettent d’observer des transactions par produit et par pays. J’ai donc formulé la question dans Quarto autour de deux mesures que je peux comparer, le rang à l’exportation et la part des achats du partenaire. Le chiffre d’affaires potentiel d’une nouvelle entreprise resterait hors de portée de ces données.
+
 ## Théorie et hypothèses
 
 La recherche documentaire sur le Web a combiné les expressions *gravity trade costs*, *trade potentials* et *bilateral trade*. Deux articles évalués par les pairs, identifiés par leur DOI et enregistrés dans un fichier BibTeX, répondent à deux difficultés différentes. Cette revue ciblée ne prétend pas couvrir toute la littérature.
 
 Le modèle de gravité [@anderson] relie les échanges bilatéraux aux coûts du commerce entre deux pays, compte tenu des autres partenaires possibles. Une entreprise canadienne compare le fournisseur malgache aux autres origines disponibles. Une place élevée de Madagascar parmi les exportateurs mondiaux peut donc coexister avec une présence modeste au Canada. @egger montre à quel point le calcul d’un potentiel commercial dépend de la spécification économétrique retenue. Ici, aucune vente manquante ne peut être chiffrée à partir d’une petite part de marché.
 
-Ces hypothèses exploratoires traduisent les propositions initiales en comparaisons observables. Les seuils ont été précisés pendant l’exploration. Ils ne constituent pas des normes sectorielles.
+### Des mécanismes aux mesures
+
+Dans Quarto, le fichier BibTeX relie chaque argument à sa référence. Pour traduire la théorie en hypothèses, je retiens deux possibilités. Un fournisseur bien placé à l’échelle mondiale peut déjà disposer de réseaux de distribution auprès de son partenaire. À l’inverse, des coûts propres à cette destination peuvent limiter ses ventes malgré la taille du marché. Le cas des lentilles permet de poser la même question en inversant le sens des échanges.
+
+Ces hypothèses exploratoires traduisent les propositions initiales en comparaisons observables. Les seuils ont été précisés pendant l’exploration. Ils ne constituent pas des normes sectorielles. Le script R applique ces règles aux données de 2024. Les objets `h1`, `h2`, `h2_strict` et `h3` permettent de refaire la comparaison et de modifier les seuils.
 
 1. **H1.** Parmi les quatre produits malgaches, ceux pour lesquels Madagascar figure parmi les cinq premiers exportateurs déclarants en 2024 affichent une part canadienne plus élevée que les autres, produit par produit.
 2. **H2.** Pour au moins un produit, les importations canadiennes dépassent 20 millions de dollars américains en 2024 et la part malgache reste sous 1 %. Ces bornes isolent un marché relativement grand dans l’échantillon et une présence marginale.
@@ -75,7 +81,7 @@ La base [World Integrated Trade Solution](https://wits.worldbank.org/) de la Ban
 
 L’échantillon raisonné juxtapose trois épices et une matière première de chocolaterie. Les codes du Système harmonisé 1988/92 sont 090500 pour la vanille, 090700 pour le girofle, 090411 pour le poivre séché non broyé et 180100 pour les fèves de cacao. Les lentilles sèches écossées (071340) donnent un cas canadien en sens inverse. Le choix privilégie des produits identifiables et documentés. Il exclut notamment les extraits de vanille et le chocolat transformé. Il ne permet pas de classer l’ensemble des secteurs ou de distinguer les produits biologiques.
 
-Pour chaque année, la recherche Web avec ChatGPT a servi à ouvrir les tableaux *Imports by country*. L’extraction a conservé la ligne *World* et celle du fournisseur étudié avec leur URL. La fenêtre 2018 à 2024 est commune aux quatre séries canadiennes récupérées. Plusieurs pages antérieures n’étaient pas accessibles. Pour les [lentilles en 2023](https://wits.worldbank.org/trade/comtrade/en/country/MDG/year/2023/tradeflow/Imports/partner/ALL/product/071340), le Canada ne figure pas dans le tableau malgache. Seule la coupe de 2024 est retenue, sans remplacer une ligne absente par zéro.
+Pour chaque année, la recherche Web a permis de retrouver les tableaux *Imports by country* par code produit. L’extraction a conservé la ligne *World* et celle du fournisseur étudié avec leur URL. La fenêtre 2018 à 2024 est commune aux quatre séries canadiennes récupérées. Plusieurs pages antérieures n’étaient pas accessibles. Pour les [lentilles en 2023](https://wits.worldbank.org/trade/comtrade/en/country/MDG/year/2023/tradeflow/Imports/partner/ALL/product/071340), le Canada ne figure pas dans le tableau malgache. Seule la coupe de 2024 est retenue, sans remplacer une ligne absente par zéro.
 
 Pour mesurer la position du fournisseur, le second extrait reprend les lignes du classement 2024 *Exports by country* depuis le premier déclarant jusqu’au pays étudié inclus. R retire l’agrégat Union européenne qui chevauche les pays membres, puis classe les valeurs par ordre décroissant. Ce rang décrit une position à l’exportation parmi les déclarants disponibles. Il dépend de la couverture de WITS et peut inclure des réexportations. Le calcul d’un avantage comparatif révélé de Balassa exigerait aussi les exportations totales tous produits et la structure mondiale du commerce. Ces extraits ne les contiennent pas.
 
@@ -83,7 +89,7 @@ Pour mesurer la position du fournisseur, le second extrait reprend les lignes du
 
 Le script [analyse.R](code/analyse.R) lit les codes comme du texte pour préserver les zéros initiaux. Il enlève les virgules de milliers avant la conversion numérique. Avec dplyr, il sépare les totaux des lignes bilatérales, les joint par code et année et ajoute le rang de 2024. Chaque produit a une seule destination dans cet échantillon. Les 58 lignes d’importation donnent 29 couples produit-année. Le script vérifie les doublons, les poids positifs, les effectifs et les bornes des parts.
 
-La **part en valeur** est égale à 100 fois les achats au partenaire divisés par les achats toutes origines du même produit. La part en poids remplace les dollars par des kilos. La **variation annuelle** se calcule ainsi : 100 × (total courant / total précédent − 1). Les variations sont calculées à l’intérieur de chaque produit après tri chronologique.
+La **part en valeur** est égale à 100 fois les achats au partenaire divisés par les achats toutes origines du même produit. La part en poids remplace les dollars par des kilos. La **variation annuelle** correspond à 100 × (total courant / total précédent − 1). Les variations sont calculées à l’intérieur de chaque produit après tri chronologique.
 
 Par exemple, le [Canada déclare pour le girofle](https://wits.worldbank.org/trade/comtrade/en/country/CAN/year/2024/tradeflow/Imports/partner/ALL/product/090700) 701,29 milliers de dollars provenant de Madagascar sur 4 875,17 milliers au total. Le rapport donne 14,38 %. En poids, 73 079 kg sur 511 204 donnent 14,30 %. Les deux mesures conduisent ici à la même lecture.
 
@@ -92,6 +98,8 @@ Par exemple, le [Canada déclare pour le girofle](https://wits.worldbank.org/tra
 En 2024, le [Canada](https://wits.worldbank.org/trade/comtrade/en/country/CAN/year/2024/tradeflow/Imports/partner/ALL/product/090500) déclare 21,53 millions de dollars de vanille malgache et [Madagascar](https://wits.worldbank.org/trade/comtrade/en/country/MDG/year/2024/tradeflow/Exports/partner/ALL/product/090500) déclare 27,18 millions vers le Canada. La différence dépasse 5,6 millions. La valorisation du fret, les réexportations et l’attribution du partenaire peuvent créer des écarts [@miroir]. Ces chiffres ne permettent pas d’en isoler la cause. Pour éviter de mélanger deux déclarations, le numérateur et le dénominateur proviennent toujours du pays importateur.
 
 ## Résultats
+
+Le tableau est produit par `knitr` à partir des résultats de R. Pour comparer les trajectoires, les quatre panneaux de ggplot2 ont des échelles différentes. Sur une échelle unique de 0 à 100 %, les évolutions du cacao et du poivre seraient presque invisibles. Pour comparer les niveaux, je me reporte aux chiffres du tableau.
 
 ::: {.scroll}
 ```{r}
@@ -106,33 +114,54 @@ knitr::kable(tableau,format="html",align="lrrrrrr")
 
 ### Un marché établi et un marché en expansion
 
-**H1 est vérifiée dans cet échantillon.** Madagascar se classe premier pour la vanille et deuxième pour le girofle. Les parts correspondantes au Canada atteignent 89,39 % et 14,38 %. Le poivre et le cacao restent chacun sous 0,03 %. Le classement des quatre parts demeure identique en kilos en 2024. Une association observée sur quatre produits ne démontre aucun effet causal du rang.
+**Les quatre observations de 2024 concordent avec H1.** Madagascar se classe premier pour la vanille et deuxième pour le girofle. Les parts correspondantes dans les importations canadiennes atteignent 89,39 % et 14,38 %. Le poivre et le cacao restent chacun sous 0,03 %. Le classement des quatre parts demeure identique en kilos en 2024. Une association observée sur quatre produits ne démontre aucun effet causal du rang.
 
 ![Évolution des parts en valeur. Les axes verticaux propres à chaque produit rendent visibles les petites variations du cacao et du poivre.](images/parts.png)
 
-La vanille conserve une part supérieure à 69 % sur les sept années. Pourtant, les achats canadiens de vanille malgache passent de 59,69 millions en 2022 à 21,53 millions en 2024. Un fournisseur peut gagner du terrain en proportion tout en perdant du chiffre d’affaires à l’échelle du marché.
+La vanille conserve une part supérieure à 69 % sur les sept années. Pourtant, les achats canadiens de vanille malgache passent de 59,69 millions en 2022 à 21,53 millions en 2024. Sur la même période, la part de Madagascar passe de 81,94 % à 89,39 %. Ce gain de part tient au recul encore plus marqué de la valeur totale des importations canadiennes de vanille.
 
-Le girofle suit une autre trajectoire. Entre 2023 et 2024, les achats canadiens à Madagascar progressent de 686 520 à 701 290 dollars. Dans le même temps, leur part tombe de 19,86 % à 14,38 %, soit une perte de 5,47 points sur les valeurs non arrondies. Le marché total a grandi plus vite que les ventes malgaches. C’est cette divergence qui justifie de sonder des acheteurs.
+Le girofle suit une autre trajectoire. Entre 2023 et 2024, les achats canadiens à Madagascar progressent de 686 520 à 701 290 dollars. Dans le même temps, leur part tombe de 19,86 % à 14,38 %, soit une perte de 5,47 points sur les valeurs non arrondies. Le marché total a grandi plus vite que les ventes malgaches. Cette évolution soulève une question plus précise. Quelles origines ont le plus contribué à la hausse des quantités importées ?
+
+### Qui a fourni le girofle supplémentaire ?
+
+J’ai retenu les trois principales origines en valeur en 2023, avant la hausse étudiée. Le [relevé des quantités](data/girofle.csv) reprend les tableaux WITS de [2023](https://wits.worldbank.org/trade/comtrade/en/country/CAN/year/2023/tradeflow/Imports/partner/ALL/product/090700) et de [2024](https://wits.worldbank.org/trade/comtrade/en/country/CAN/year/2024/tradeflow/Imports/partner/ALL/product/090700). Pour chaque origine, R soustrait les kilogrammes de 2023 à ceux de 2024, puis divise cet écart par la hausse totale de 144 937 kg. La ligne « Autres origines » regroupe le reste par différence.
+
+::: {.scroll}
+```{r}
+detail <- contributions |> transmute(Origine=partner, "2023 (kg)"=fr(debut,0),
+  "2024 (kg)"=fr(fin_kg,0), "Écart (kg)"=fr(difference,0),
+  "Hausse nette (%)"=fr(contribution,1))
+knitr::kable(detail, format="html", align="lrrrr")
+```
+:::
+
+L’Indonésie fournit 87 099 kg supplémentaires et l’Inde 25 631 kg. Ensemble, ces deux origines expliquent 77,8 % de la progression nette. Madagascar gagne 2 695 kg. Sa contribution de 1,9 % à la hausse diffère de sa part de 14,3 % dans le volume total de 2024. Le premier calcul porte sur les kilos supplémentaires, le second sur l’ensemble des kilos achetés. Les pourcentages affichés peuvent dépasser 100 % au total de 0,1 point à cause des arrondis.
+
+Le choix de la période compte. En 2018, la part malgache en valeur atteignait 9,58 %. En 2024, elle demeure donc supérieure de 4,81 points à son niveau initial malgré son recul depuis 2023. Les données ne permettent pas d’affirmer que des acheteurs ont remplacé un fournisseur malgache par un fournisseur indonésien.
 
 ### Le piège de la croissance en dollars
 
 ![Les variations en valeur et en poids divergent surtout pour le cacao et la vanille.](images/achats.png)
 
-**H2 est vérifiée pour le cacao et le poivre.** Le marché canadien des fèves atteint 742,86 millions de dollars et celui du poivre 28,70 millions. Madagascar y représente respectivement 0,004 % et 0,023 %. Si l’on élève le seuil à 50 millions et abaisse la part à 0,1 %, seul le cacao demeure. La conclusion sur l’existence d’un cas résiste à ce changement, le choix du produit en dépend.
+**Le cacao et le poivre satisfont aux deux critères de H2.** Le marché canadien des fèves atteint 742,86 millions de dollars et celui du poivre 28,70 millions. Madagascar y représente respectivement 0,004 % et 0,023 %. Si l’on élève le seuil à 50 millions et abaisse la part à 0,1 %, seul le cacao demeure. La conclusion sur l’existence d’un cas résiste à ce changement. Le choix du produit en dépend.
 
 La valeur des achats canadiens de cacao bondit de 106,84 % en un an, alors que le poids ne progresse que de 2,25 %. Le rapport dollars par kilo change fortement. Il peut refléter les prix comme la composition des lots. On ne peut donc pas déduire que les besoins physiques ont doublé. À l’inverse, le poids de vanille importé augmente de 166,84 % malgré une baisse de 1,24 % en valeur. Le graphique construit avec ggplot2 place les deux mesures côte à côte sur une échelle commune pour que cette divergence soit visible.
 
 ### Le trajet inverse
 
-**H3 est vérifiée pour les lentilles en 2024.** Le Canada arrive premier parmi les exportateurs déclarants et fournit 15,84 % de la valeur achetée par Madagascar, soit 4 530 dollars sur 28 600. La part en poids atteint 26,36 %. Un seuil de 20 % modifierait le verdict en valeur. Même une part élevée représente ici un petit débouché. Une seule année ne permet pas de conclure à des commandes régulières.
+**Les lentilles remplissent les critères de H3 en 2024.** Le Canada arrive premier parmi les exportateurs déclarants et fournit 15,84 % de la valeur achetée par Madagascar, soit 4 530 dollars sur 28 600. La part en poids atteint 26,36 %. Un seuil de 20 % modifierait le verdict en valeur. Même une part élevée représente ici un petit débouché. Une seule année ne permet pas de conclure à des commandes régulières.
 
 ## Conclusion et contribution
 
-Pour une première démarche au Québec, je commencerais par interroger des importateurs de girofle sur la taille des lots, la régularité des livraisons et le coût rendu à Montréal. Je comparerais ensuite ces réponses aux capacités de fournisseurs malgaches. Si les acheteurs disposent déjà de contrats à long terme ou si les volumes minimaux dépassent les capacités disponibles, la piste perdrait de son intérêt.
+Je retiens le girofle pour une première enquête parce que trois conditions se rencontrent en 2024. Le Canada en importe davantage en poids et en valeur, Madagascar fournit déjà une part à deux chiffres des achats et ses livraisons progressent moins vite que le marché. Le tableau R et le graphique des variations permettent de confronter ce choix aux autres produits. La vanille présente un recul en valeur. Le poivre et le cacao ont une présence malgache inférieure à 1 %. Ces critères de prospection ont été choisis après examen des résultats.
+
+Au Québec, je demanderais aux importateurs de comparer, pour le même grade de girofle, les offres malgaches et indonésiennes selon la taille des lots, la régularité des livraisons et le coût rendu à Montréal. Je comparerais ensuite ces réponses aux capacités de fournisseurs malgaches. Si les acheteurs disposent déjà de contrats à long terme ou si les volumes minimaux dépassent les capacités disponibles, la piste perdrait de son intérêt.
 
 La vanille fournit un point de comparaison pour étudier une filière établie. Pour le cacao, il faudrait d’abord comprendre pourquoi la présence malgache a reculé depuis 2018. Les données ne disent rien des marges, des exigences sanitaires, de la qualité ni de la disponibilité de stocks exportables. Les résultats ne permettent donc aucune prévision de rentabilité.
 
-L’apport de cette étude est une comparaison reproductible de trois dimensions souvent confondues dans une prospection commerciale : la position mondiale du fournisseur, sa présence chez l’acheteur et la croissance physique du marché. Le fichier de résultats permet de changer les seuils et de contester le choix du girofle sans refaire la collecte.
+### Contribution scientifique et diffusion
+
+L’apport de cette étude est une comparaison reproductible de trois dimensions de la prospection commerciale, la position mondiale du fournisseur, sa présence chez l’acheteur et la croissance physique du marché. Le fichier de résultats permet de changer les seuils et de contester le choix du girofle sans refaire la collecte. Quarto réunit les résultats et leurs sources dans une page lisible sur le Web. GitHub Pages donne accès à l’étude, tandis que le dépôt conserve les versions du code et les observations nécessaires pour la reproduire.
 
 ## Discussion des outils
 
@@ -145,13 +174,13 @@ Le fil conducteur des neuf chapitres du manuel [@outils] est ici une question pr
 - **Transparence et réplicabilité.** La séparation entre extraits, calculs et figures permet de contrôler chaque étape avant de passer à la suivante. GitHub rend les modifications consultables. Une copie de travail synchronisée ne dispense pas de conserver les extraits datés (chapitres 3 et 4).
 - **Adaptabilité.** Les graphiques réutilisent le même tableau. Pour ajouter une destination au même produit, il faudrait intégrer le pays à la clé de jointure et au regroupement. Le script actuel est limité à une destination par produit.
 
-**Usage de l’intelligence artificielle (chapitre 9).** ChatGPT avec Codex a participé à la recherche documentaire, à l’extraction des tableaux, à la formulation des indicateurs, à la rédaction, à la génération et à l’exécution du code, aux graphiques et à l’intégration Web. Les tests automatisés vérifient la cohérence des calculs. Une interprétation commerciale exige encore le jugement du chercheur et une confrontation aux conditions réelles des transactions.
+**Assistance de recherche.** J’ai utilisé ChatGPT comme assistant de recherche pour la collecte, l’analyse et la rédaction, ainsi que pour produire et exécuter le code R. Les données, le script et les contrôles sont accessibles dans le dépôt.
 
 [Consulter le protocole de reproduction](https://github.com/Valisoa22/Valisoa22.github.io/blob/main/projet_session/README.md) · [Télécharger les résultats](data/resultats.csv)
 
 ## Références
 
-Banque mondiale. 2026. *World Integrated Trade Solution*, données UN Comtrade, SH 1988/92. Extraction du 11 décembre 2026. Les liens vers les 34 tableaux sont conservés dans les extraits d’[importations](data/imports.csv) et d’[exportations](data/exports.csv).
+Banque mondiale. 2026. *World Integrated Trade Solution*, données UN Comtrade, SH 1988/92. Extraction du 11 décembre 2026. Les liens vers les 34 tableaux sont conservés dans les extraits d’[importations](data/imports.csv) et d’[exportations](data/exports.csv). Le relevé complémentaire sur le girofle réutilise deux de ces tableaux.
 
 ::: {#refs}
 :::
