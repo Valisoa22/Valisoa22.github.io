@@ -11,7 +11,7 @@ format:
 <style>
 @page {size:letter;margin:15mm 17mm}
 body{color:#16333b;font:11pt/1.32 "Times New Roman",serif;margin:auto;max-width:720px}
-header{border-top:3px solid #15353c;padding-top:12px}
+header{padding-top:12px}
 h1{font-size:16pt;line-height:1.06;margin:3px 0 7px}
 h2{font-size:14pt;border-bottom:1px solid #b39663;margin:17px 0 8px;padding-bottom:3px}
 p{margin:8px 0} strong{color:#164d49}
