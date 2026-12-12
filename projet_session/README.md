@@ -33,6 +33,15 @@ Source : Banque mondiale, WITS, UN Comtrade. Tableaux publics consultés le 11 d
 
 ## Lire le script pas à pas
 
+Ouvrir `code/analyse.R` et avancer dans l’ordre des 12 étapes. Exécuter chaque instruction complète. Quand une ligne se termine par `|>` ou par `+`, inclure les lignes suivantes jusqu’à la fin de l’instruction. Pour examiner un résultat intermédiaire, saisir son nom dans la console.
+
+- **Étapes 1 à 3.** Comparer `head(achats)`, `head(monde)` et `head(flux)`. Le total mondial inclut déjà le fournisseur étudié. Additionner le total et le fournisseur compterait deux fois les mêmes achats.
+- **Étapes 4 et 5.** Examiner `filter(classement, hs6 == "090700")`. Filtrer Madagascar avant de calculer les rangs le placerait artificiellement premier. Vérifier ensuite que `nrow(resultats)` donne 29.
+- **Étapes 6 et 7.** Comparer les colonnes `part` et `variation`. La première divise un flux par le marché de la même année. La seconde compare le marché à celui de l’année précédente. La première année de chaque série n’a pas de variation calculable.
+- **Étapes 8 et 9.** Afficher `g1` puis `g2`. Les commandes de présentation comme `theme` ne modifient pas les valeurs. La fonction `ggsave` enregistre les figures.
+- **Étape 10.** Examiner `premiers`, `autres_rangs`, `h2` et `h2_strict`. Les deux filtres de H2 montrent l’effet du choix des seuils.
+- **Étapes 11 et 12.** Examiner `ecarts` et `contributions`. La ligne World sert de dénominateur. Elle ne compte pas parmi les pays. Les instructions `stopifnot` restent silencieuses si les contrôles réussissent.
+
 | Instruction | Fonction dans l’étude | Vérification |
 | --- | --- | --- |
 | read.csv et gsub | Lire du texte puis retirer les virgules de milliers | 4,875.17 devient 4875.17 |
