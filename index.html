@@ -12,6 +12,18 @@
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/personnel.css">
   <script src="assets/js/personnel.js" defer></script>
+  <style>
+    .cv-row,.works{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+    .cv-row img{max-height:345px;margin:auto;box-shadow:0 8px 30px #132c3524}
+    .cv-row p,.works p{margin:1rem 0 1.5rem;max-width:48ch}
+    .works{align-items:stretch;margin:2rem 0 4rem;padding-bottom:4rem;border-bottom:1px solid #ffffff50}
+    .works article{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+    .works article>a:first-child{width:100%;background:white}
+    .works img{width:100%;aspect-ratio:16/9;object-fit:contain}
+    .works h3{font-size:1.65rem;margin-top:1.3rem}
+    .works .button{margin-top:auto}
+    @media(max-width:760px){.cv-row,.works{grid-template-columns:1fr}.cv-row img{max-height:300px}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Aller au contenu</a>
@@ -19,7 +31,7 @@
     <a class="wordmark" href="#accueil" aria-label="V, accueil">V</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav" hidden>Menu <span aria-hidden="true">☰</span></button>
     <nav id="nav" aria-label="Navigation principale">
-      <a href="#apropos">À propos</a><a href="#parcours">Parcours</a><a href="#projets">Mes projets</a><a href="#interets">Au-delà des études</a><a class="nav-contact" href="#contact">Échangeons </a>
+      <a href="#apropos">À propos</a><a href="#parcours">Parcours</a><a href="#cv">Mon CV</a><a href="#projets">Mes projets</a><a href="#interets">Au-delà des études</a><a class="nav-contact" href="#contact">Échangeons </a>
     </nav>
   </header>
   <div id="wrapper">
@@ -31,7 +43,7 @@
           <h1 id="hero-title">Maheriniaina Valisoa Randriamiharimanana</h1>
           <p class="hero-role">Étudiant en études internationales<br>à l’Université Laval</p>
           <p class="hero-intro">Comprendre les échanges. Explorer les possibilités.<br class="desktop-break"> Construire un projet entre Madagascar et le Canada.</p>
-          <div class="hero-actions"><a class="button primary" href="#projets">Découvrir mon projet </a><a class="text-link" href="#parcours">Mon parcours </a></div>
+          <div class="hero-actions"><a class="button primary" href="#projets">Découvrir mes projets </a><a class="text-link" href="#parcours">Mon parcours </a></div>
           <div class="hero-foot"><span>Entrepreneuriat</span><span>Échanges internationaux</span></div>
         </div>
         <figure class="hero-portrait"><img src="images/portrait.webp" width="1000" height="917" alt="Portrait de Maheriniaina Valisoa Randriamiharimanana, assis devant un escalier." fetchpriority="high"></figure>
@@ -50,13 +62,38 @@
           <li class="current"><span class="step">04</span><div class="place">UNIVERSITÉ LAVAL<span>Québec, Canada</span></div><div><span class="status">FORMATION ACTUELLE</span><h3>Maîtrise en études internationales</h3><p>Une ouverture sur les enjeux économiques mondiaux et les échanges internationaux.</p></div></li>
         </ol>
       </section>
-      <section id="projets" class="project-section" aria-labelledby="project-title">
-        <div class="section-label"><span>03 · MES PROJETS</span><span class="rule"></span></div>
-        <div class="project-grid"><div><span class="status light">PROJET ENVISAGÉ</span><h2 id="project-title">Rapprocher<br>Madagascar<br><em>et le Canada.</em></h2><p class="project-intro">Une plateforme de facilitation d’import-export pour valoriser des produits à forte valeur ajoutée.</p><div style="display:flex;flex-direction:column;align-items:flex-start"><a class="button light-button" href="#contact">En parler ensemble </a><a class="button light-button" style="margin-top:.75rem" href="capsule/capsule.mp4">Voir la capsule</a></div></div><div class="project-detail"><p>À terme, je souhaite créer à Madagascar une plateforme qui facilite les échanges avec le Canada et favorise des partenariats commerciaux durables.</p><p>Cette ambition guide mon parcours : mieux comprendre les marchés, la négociation internationale et le financement de projets pour préparer une initiative ancrée dans les besoins des deux pays.</p><p class="small-note">Une ambition à développer : la plateforme n’est pas encore lancée.</p><h3>Les secteurs envisagés</h3><ul class="sectors"><li><span>01</span>Produits agroalimentaires bio</li><li><span>02</span>Textile artisanal</li><li><span>03</span>Technologies vertes</li></ul></div></div>
+      <section id="cv" class="section" aria-labelledby="cv-title">
+        <div class="section-label"><span>03 · MON CV</span><span class="rule"></span></div>
+        <div class="cv-row">
+          <div><h2 id="cv-title">Mon CV</h2>
+          <p>De mes premières enquêtes auprès d’entreprises à Antananarivo à mes études en commerce international à Québec, voici les étapes de mon parcours.</p>
+          <a class="button primary" href="cv/cv.pdf" target="_blank" rel="noopener">Consulter mon CV en PDF</a></div>
+          <a href="cv/cv.pdf" target="_blank" rel="noopener"><img loading="lazy" src="cv/cv.png" alt="Ouvrir le CV en PDF, une page"></a>
+        </div>
+      </section>
+
+      <section id="projets" class="project-section" aria-labelledby="projects-title">
+        <div class="section-label"><span>04 · MES PROJETS</span><span class="rule"></span></div>
+        <h2 id="projects-title">Mes projets</h2>
+        <div class="works">
+          <article>
+            <a href="projet_session/projet.html" target="_blank" rel="noopener"><img loading="lazy" src="projet_session/projet.png" alt="Ouvrir l’étude des échanges agricoles entre Madagascar et le Canada"></a>
+            <h3>Madagascar et le Canada</h3>
+            <p>Pourquoi étudier le girofle quand la vanille domine les ventes ? Mon projet de session compare quatre produits malgaches et une piste canadienne à partir des données douanières.</p>
+            <a class="button light-button" href="projet_session/projet.html" target="_blank" rel="noopener">Lire l’étude</a>
+          </article>
+          <article>
+            <a href="capsule/capsule.mp4" target="_blank" rel="noopener"><img loading="lazy" src="capsule/capsule.png" alt="Lire la capsule d’analyse critique de Graphic Walker"></a>
+            <h3>Graphic Walker</h3>
+            <p>Dans cette capsule, je présente l’exploration visuelle de données avec Graphic Walker et j’examine les possibilités et les limites de l’outil pour la recherche en sciences sociales.</p>
+            <a class="button light-button" href="capsule/capsule.mp4" target="_blank" rel="noopener">Voir la capsule</a>
+          </article>
+        </div>
+        <div class="project-grid"><div><span class="status light">PROJET ENVISAGÉ</span><h2 id="project-title">Rapprocher<br>Madagascar<br><em>et le Canada.</em></h2><p class="project-intro">Une plateforme de facilitation d’import-export pour valoriser des produits à forte valeur ajoutée.</p><div style="display:flex;flex-direction:column;align-items:flex-start"><a class="button light-button" href="#contact">En parler ensemble </a></div></div><div class="project-detail"><p>À terme, je souhaite créer à Madagascar une plateforme qui facilite les échanges avec le Canada et favorise des partenariats commerciaux durables.</p><p>Cette ambition guide mon parcours : mieux comprendre les marchés, la négociation internationale et le financement de projets pour préparer une initiative ancrée dans les besoins des deux pays.</p><p class="small-note">Une ambition à développer : la plateforme n’est pas encore lancée.</p><h3>Les secteurs envisagés</h3><ul class="sectors"><li><span>01</span>Produits agroalimentaires bio</li><li><span>02</span>Textile artisanal</li><li><span>03</span>Technologies vertes</li></ul></div></div>
         <div class="route"><span>MADAGASCAR</span><span class="route-line" aria-hidden="true"></span><span>CANADA</span></div>
       </section>
       <section id="interets" class="section interests" aria-labelledby="interests-title">
-        <div class="section-label"><span>04 · AU-DELÀ DES ÉTUDES</span><span class="rule"></span></div>
+        <div class="section-label"><span>05 · AU-DELÀ DES ÉTUDES</span><span class="rule"></span></div>
         <div class="section-heading"><h2 id="interests-title">Le terrain.<br><em>Le grand air.</em></h2><p>Le soccer est l’une de mes passions. La randonnée et les paysages de plein air ont aussi leur place dans mon quotidien.</p></div>
         <div class="gallery">
           <figure class="gallery-tall"><a href="images/randonnee.webp" data-gallery aria-label="Agrandir la photographie de randonnée"><img src="images/randonnee.webp" width="695" height="1400" loading="lazy" alt="Valisoa en randonnée au bord d’un lac, devant une montagne aux couleurs d’automne."></a><figcaption><span>Prendre le temps d’explorer</span><small>RANDONNÉE</small></figcaption></figure>
@@ -64,7 +101,7 @@
           <figure><a href="images/soccer-terrain.webp" data-gallery aria-label="Agrandir la vue du terrain de soccer"><img src="images/soccer-terrain.webp" width="900" height="1200" loading="lazy" alt="Vue d’un terrain de soccer éclairé, depuis les gradins derrière le filet."></a><figcaption><span>Au bord du terrain</span><small>SOCCER</small></figcaption></figure>
         </div>
       </section>
-      <section id="contact" class="section contact" aria-labelledby="contact-title"><div class="section-label"><span>05 · CONTACT</span><span class="rule"></span></div><div class="contact-grid"><div><h2 id="contact-title">Une idée,<br>une conversation,<br><em>un point de départ.</em></h2><p>Entrepreneuriat, études internationales ou projet Canada/Madagascar : je serai heureux d’échanger avec vous.</p></div><div class="contact-links"><ul class="contact-list">
+      <section id="contact" class="section contact" aria-labelledby="contact-title"><div class="section-label"><span>06 · CONTACT</span><span class="rule"></span></div><div class="contact-grid"><div><h2 id="contact-title">Une idée,<br>une conversation,<br><em>un point de départ.</em></h2><p>Entrepreneuriat, études internationales ou projet Canada/Madagascar : je serai heureux d’échanger avec vous.</p></div><div class="contact-links"><ul class="contact-list">
           <li><a class="email" href="mailto:andrianaj975@gmail.com">andrianaj975@gmail.com</a></li>
           <li><a href="https://github.com/Valisoa22/Valisoa22.github.io" target="_blank" rel="noopener noreferrer">Mon projet sur GitHub</a></li>
           <li><a href="https://www.facebook.com/valisoa.fidy" target="_blank" rel="noopener noreferrer">Facebook</a></li>
@@ -75,5 +112,6 @@
   <dialog id="photo-dialog" aria-label="Photographie agrandie"><button class="dialog-close" type="button" autofocus>Fermer ×</button><img src="images/randonnee.webp" alt=""><p class="photo-caption"></p></dialog>
 </body>
 </html>
+
 
 
