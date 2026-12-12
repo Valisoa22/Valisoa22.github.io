@@ -1,6 +1,6 @@
 # Du girofle aux lentilles
 
-Étude exploratoire pour POL-6078, Université Laval, 11 décembre 2026. [Lire le rapport](https://valisoa22.github.io/projet_session/projet.html).
+[Lire le rapport](https://valisoa22.github.io/projet_session/projet.html).
 
 ## Reproduire le calcul
 

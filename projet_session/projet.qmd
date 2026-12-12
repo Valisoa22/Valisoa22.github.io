@@ -176,7 +176,7 @@ Le fil conducteur des neuf chapitres du manuel [@outils] est ici une question pr
 - **Transparence et réplicabilité.** La séparation entre extraits, calculs et figures permet de contrôler chaque étape avant de passer à la suivante. GitHub rend les modifications consultables. Une copie de travail synchronisée ne dispense pas de conserver les extraits datés (chapitres 3 et 4).
 - **Adaptabilité.** Les graphiques réutilisent le même tableau. Pour ajouter une destination au même produit, il faudrait intégrer le pays à la clé de jointure et au regroupement. Le script actuel est limité à une destination par produit.
 
-**Assistance de recherche.** J’ai utilisé ChatGPT pour la collecte des données, l’analyse, la rédaction et le code R.
+ChatGPT m’a assisté dans la recherche de données et la réalisation de cette étude, notamment pour le code R, l’analyse et la rédaction.
 
 [Consulter le protocole de reproduction](https://github.com/Valisoa22/Valisoa22.github.io/blob/main/projet_session/README.md) · [Télécharger les résultats](data/resultats.csv)
 
